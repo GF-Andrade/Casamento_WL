@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Presentes - Wendell & Lara</title>
+    
+    <!-- Importando as fontes exatas do estilo do convite -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Reset básico para substituição de ambiente */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            background-color: #fbfbfa; 
+            font-family: 'Montserrat', sans-serif; 
+            color: #2d3748; 
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .font-monograma { font-family: 'Cinzel', serif; font-weight: 500; }
+        .font-subtitulo { font-family: 'Cinzel', serif; font-weight: 400; }
+        
+        /* AJUSTE RESPONSIVO DO TÍTULO PRINCIPAL */
+        .font-titulo { 
+            font-family: 'Alex Brush', cursive; 
+            line-height: 1.2; 
+            color: #c5a059;
+            /* Diminui no mobile (38px) e aumenta gradativamente conforme a tela cresce */
+            font-size: 38px; 
+        }
+        @media (min-width: 480px) { .font-titulo { font-size: 46px; } }
+        @media (min-width: 768px) { .font-titulo { font-size: 56px; } }
+        
+        /* Paleta de cores e utilitários */
+        .text-dourado { color: #c5a059; }
+        .bg-dourado { background-color: #c5a059; }
+        .bg-dourado:hover { background-color: #b38f43; }
+        .text-verde { color: #4a574b; }
+        
+        /* Layout estrutural fluido */
+        .container { max-width: 1024px; margin: 0 auto; padding: 0 20px; }
+        .grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
+        @media (min-width: 768px) { .grid { grid-template-columns: 1fr 1fr; gap: 48px; } }
+
+        /* Molduras de Folhagens Dinâmicas */
+        .folha-decorativa {
+            position: absolute; left: 0; width: 100%; pointer-events: none; z-index: 0; opacity: 0.75;
+            background-repeat: no-repeat; background-position: top center; background-size: contain;
+            /* Menores no mobile para não invadir o texto */
+            height: 120px; 
+        }
+        @media (min-width: 768px) { .folha-decorativa { height: 180px; opacity: 0.8; } }
+        
+        .folha-topo { 
+            top: 0; 
+            background-image: url('https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L3AtbXA3LWVsZW1lbnQtMDA1Mi1wbmcucG5n.png'); 
+        }
+        .folha-bottom { 
+            bottom: 0; 
+            background-image: url('https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L3AtbXA3LWVsZW1lbnQtMDA1NS1wbmcucG5n.png'); 
+            transform: scaleY(-1); 
+        }
+
+        /* Padding ajustado para não colidir com as folhas no topo */
+        header { position: relative; z-index: 10; padding-top: 100px; padding-bottom: 48px; text-align: center; border-bottom: 1px solid #edf2f7; }
+        @media (min-width: 768px) { header { padding-top: 130px; padding-bottom: 64px; } }
+        
+        main { position: relative; z-index: 10; padding-top: 32px; padding-bottom: 32px; margin-bottom: 60px; }
+        
+        /* Cards e Formulários */
+        .card { background: rgba(255, 255, 255, 0.93); padding: 24px; border-radius: 16px; border: 1px solid #f7fafc; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.01), 0 2px 4px -1px rgba(0,0,0,0.01); backdrop-filter: blur(6px); }
+        @media (min-width: 768px) { .card { padding: 32px; } }
+        
+        .item-sugestao { background: #fff; padding: 16px; border-radius: 12px; border: 1px solid #edf2f7; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .badge { background-color: #f0f3f1; color: #4a574b; font-size: 9px; padding: 4px 10px; border-radius: 9999px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+        
+        .box-pix { margin-top: 32px; padding: 20px; background: rgba(247, 246, 242, 0.85); border-radius: 16px; border: 1px dashed #e5d5b5; backdrop-filter: blur(4px); }
+        .chave-container { background: #fff; padding: 12px; border-radius: 12px; border: 1px solid #e2e8f0; text-align: center; font-family: monospace; font-size: 14px; color: #4a5568; font-weight: 500; cursor: pointer; letter-spacing: 0.05em; margin-top: 16px; word-break: break-all; }
+        
+        /* Inputs e Botão */
+        .form-group { margin-bottom: 20px; }
+        .label-title { display: block; font-size: 10px; font-weight: 600; color: #718096; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+        .input-control { width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 14px; background-color: #fbfbfa; transition: border 0.2s; -webkit-appearance: none; }
+        .input-control:focus { outline: none; border-color: #c5a059; }
+        
+        .radio-tile-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .radio-label { border: 1px solid #e2e8f0; padding: 12px 8px; border-radius: 8px; text-align: center; cursor: pointer; font-size: 11px; font-weight: 500; color: #4a5568; background: #fff; transition: all 0.2s; }
+        @media (min-width: 380px) { .radio-label { font-size: 12px; padding: 12px; } }
+        
+        .btn-enviar { width: 100%; color: white; padding: 14px; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; transition: background 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; letter-spacing: 0.05em; }
+        
+        footer { position: relative; z-index: 10; text-align: center; padding: 24px 16px; font-size: 9px; color: #a0aec0; background: rgba(255,255,255,0.75); backdrop-filter: blur(4px); border-top: 1px solid #edf2f7; letter-spacing: 0.15em; text-transform: uppercase; }
+        @media (min-width: 768px) { footer { padding: 32px 16px; font-size: 10px; letter-spacing: 0.2em; } }
+    </style>
+</head>
+<body>
+
+    <!-- Molduras de Folhas -->
+    <div class="folha-decorativa folha-topo"></div>
+
+    <div style="width: 100%;">
+        <!-- Cabeçalho -->
+        <header>
+            <div class="container">
+                <div class="font-monograma text-dourado" style="font-size: 40px; margin-bottom: 6px;">W<sub>L</sub></div>
+                
+                <!-- Nome dos Noivos Otimizado para Mobile -->
+                <h1 class="font-titulo">
+                    Wendell Phelipe José <br><span style="font-size: 0.7em; display: inline-block; margin: 4px 0;">&amp;</span><br> Lara Fabyan
+                </h1>
+                
+                <p class="font-subtitulo text-dourado" style="font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; margin-top: 16px;">Lista de Presentes & Sugestões</p>
+                <div style="width: 48px; height: 1px; background: #c5a059; margin: 20px auto;"></div>
+                <p class="font-subtitulo text-dourado" style="font-size: 12px; max-width: 420px; margin: 0 auto; line-height: 1.5; letter-spacing: 0.03em; font-style: italic; padding: 0 10px;">
+                    com as bênçãos de Deus e nossos pais, convidamos você para celebrar nossa união
+                </p>
+            </div>
+        </header>
+
+        <!-- Seção Central -->
+        <main class="container">
+            <div class="grid">
+                
+                <!-- Coluna de Sugestões -->
+                <section>
+                    <h2 class="font-subtitulo text-verde" style="font-size: 16px; margin-bottom: 16px; font-weight: 600; letter-spacing: 0.08em; display: flex; align-items: center; gap: 8px;">
+                        <span style="width: 5px; height: 5px; background: #c5a059; border-radius: 50%;"></span> NOSSAS SUGESTÕES
+                    </h2>
+                    <p style="font-size: 13px; color: #718096; margin-bottom: 20px; font-weight: 300; line-height: 1.5;">Separamos algumas ideias para inspirar você, mas fique totalmente à vontade para nos presentear ou opinar da forma que preferir!</p>
+                    
+                    <div class="item-sugestao">
+                        <div style="padding-right: 8px;">
+                            <h3 style="font-size: 13.5px; font-weight: 500;">Cotas para a Lua de Mel</h3>
+                            <p style="font-size: 11.5px; color: #a0aec0; margin-top: 2px;">Ajude-nos a construir momentos inesquecíveis.</p>
+                        </div>
+                        <span class="badge" style="white-space: nowrap;">Mais Escolhido</span>
+                    </div>
+
+                    <div class="item-sugestao">
+                        <div>
+                            <h3 style="font-size: 13.5px; font-weight: 500;">Eletrodomésticos e Cozinha</h3>
+                            <p style="font-size: 11.5px; color: #a0aec0; margin-top: 2px;">Airfryer, batedeira, jogo de panelas, utensílios...</p>
+                        </div>
+                    </div>
+
+                    <div class="item-sugestao">
+                        <div>
+                            <h3 style="font-size: 13.5px; font-weight: 500;">Sala, Quarto e Decoração</h3>
+                            <p style="font-size: 11.5px; color: #a0aec0; margin-top: 2px;">Quadros, enxoval, tapetes ou caixas de som.</p>
+                        </div>
+                    </div>
+
+                    <div class="box-pix">
+                        <h4 class="font-subtitulo text-verde" style="font-size: 13px; font-weight: 600; letter-spacing: 0.05em;">QUER MAIS FACILIDADE?</h4>
+                        <p style="font-size: 11.5px; color: #718096; margin-top: 4px;">Se preferir nos presentear através de PIX simbólico, nossa chave é:</p>
+                        <div class="chave-container" title="Clique para copiar">3499170-6175</div>
+                        <p style="font-size: 10px; color: #a0aec0; text-align: center; margin-top: 6px;">Clique acima para copiar a chave</p>
+                    </div>
+                </section>
+
+                <!-- Coluna do Formulário -->
+                <section class="card">
+                    <h2 class="font-subtitulo text-verde" style="font-size: 16px; margin-bottom: 4px; font-weight: 600; letter-spacing: 0.05em;">O QUE VOCÊ GOSTARIA DE NOS DAR?</h2>
+                    <p style="font-size: 11.5px; color: #a0aec0; margin-bottom: 20px;">Escolha uma de nossas sugestões ou envie o seu palpite personalizado.</p>
+                    
+                    <form id="form-presente">
+                        <div class="form-group">
+                            <label class="label-title">Seu Nome / Família</label>
+                            <input type="text" id="nome" required class="input-control" placeholder="Ex: Maria e João Silva">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="label-title">Tipo de Presente</label>
+                            <div class="radio-tile-group">
+                                <label class="radio-label" id="label-sugestao">
+                                    <input type="radio" name="tipo_opcao" value="Seguir Sugestão" style="display:none" checked onclick="toggleCampos('sugestao')">
+                                    <span>Seguir Sugestão</span>
+                                </label>
+                                <label class="radio-label" id="label-opiniao">
+                                    <input type="radio" name="tipo_opcao" value="Dar Palpite / Nova Ideia" style="display:none" onclick="toggleCampos('opiniao')">
+                                    <span>Dar Palpite / Nova Ideia</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group" id="campo-selecao" style="transition: opacity 0.2s;">
+                            <label class="label-title">Escolha a Categoria/Item</label>
+                            <select id="categoria" class="input-control" style="color: #4a5568;">
+                                <option value="Cotas de Lua de Mel">Cotas de Lua de Mel</option>
+                                <option value="Eletrodomésticos">Eletrodomésticos</option>
+                                <option value="Itens de Decoração">Itens de Decoração</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="label-title">Sua Mensagem ou Ideia de Presente</label>
+                            <textarea id="mensagem" rows="4" required class="input-control" placeholder="Conte-nos o que você pensou! Pode ser uma marca, uma loja, ou algo totalmente novo..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-enviar bg-dourado font-subtitulo">
+                            <svg style="width:16px; height:16px;" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.411 0 11.973 0c3.178.001 6.165 1.24 8.413 3.494 2.25 2.253 3.487 5.244 3.485 8.423-.003 6.624-5.353 11.97-11.916 11.97-1.933-.001-3.83-.475-5.518-1.378L0 24zm6.38-4.734c1.614.958 3.23 1.488 5.174 1.489 5.432 0 9.852-4.413 9.855-9.835.002-2.628-1.02-5.1-2.88-6.958-1.859-1.857-4.329-2.88-6.959-2.881-5.433 0-9.854 4.415-9.856 9.836-.001 1.989.521 3.588 1.508 5.222l-.992 3.616 3.715-.974zm13.738-9.208c-.26-.13-1.54-.76-1.78-.848-.23-.085-.4-.13-.57.13-.17.26-.65.82-.8 1-.14.15-.29.17-.55.04-1.205-.605-2.022-1.033-2.833-2.43-.21-.36.21-.33.6-.11.35.2.55.57.7.75.14.17.15.3.08.43-.07.13-.65 1.56-.8 1.9-.15.35-.3.29-.55.16-1.186-.59-1.926-1.01-2.656-2.26-.19-.33.19-.32.55-.11.33.19.53.56.68.74.13.17.14.3.07.43-.07.13-.62 1.49-.76 1.82-.14.33-.29.28-.53.15-2.33-1.16-3.07-1.8-4.22-3.79-.22-.38.22-.35.63-.13.37.21.57.6.73.79.14.18.15.32.08.45-.07.13-.68 1.63-.83 1.99-.14.36-.3.3-.55.17-1.27-.63-1.97-1.08-2.73-2.39-.2-.35.2-.33.59-.12.36.2.57.58.72.77.14.18.15.31.08.44-.07.13-.68 1.64-.83 2-.15.36-.31.3-.55.18-1.255-.627-2.39-1.46-2.79-2.52-.31-.81.04-1.25.46-1.67.24-.24.46-.5.66-.75.1-.13.18-.23.23-.31.11-.2.09-.37-.01-.52-.09-.15-.81-1.96-1.11-2.69-.29-.71-.59-.61-.81-.62-.21-.01-.45-.01-.7-.01-.24 0-.64.09-.97.45-.34.36-1.29 1.26-1.29 3.08 0 1.82 1.33 3.58 1.51 3.83.18.25 2.61 3.99 6.32 5.59.88.38 1.57.61 2.11.78.89.28 1.7.24 2.34.14.71-.11 2.19-.89 2.5-1.76.31-.86.31-1.6 22-1.74-.03-.13-.11-.23-.28-.31z"/></svg>
+                            ENVIAR PELO WHATSAPP
+                        </button>
+                    </form>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Moldura Inferior -->
+    <div class="folha-decorativa folha-bottom"></div>
+
+    <!-- Rodapé -->
+    <footer>
+        Com carinho, Wendell & Lara &bull; 05/09/2026
+    </footer>
+
+    <script>
+        const NUMERO_WHATSAPP = "5534998700209"; 
+
+        function toggleCampos(tipo) {
+            const campoSelecao = document.getElementById('campo-selecao');
+            const labelSugestao = document.getElementById('label-sugestao');
+            const labelOpiniao = document.getElementById('label-opiniao');
+            
+            if (tipo === 'opiniao') {
+                campoSelecao.style.opacity = '0.2';
+                campoSelecao.querySelector('select').disabled = true;
+                labelOpiniao.style.borderColor = '#c5a059';
+                labelOpiniao.style.backgroundColor = '#faf8f5';
+                labelSugestao.style.borderColor = '#e2e8f0';
+                labelSugestao.style.backgroundColor = '#ffffff';
+            } else {
+                campoSelecao.style.opacity = '1';
+                campoSelecao.querySelector('select').disabled = false;
+                labelSugestao.style.borderColor = '#c5a059';
+                labelSugestao.style.backgroundColor = '#faf8f5';
+                labelOpiniao.style.borderColor = '#e2e8f0';
+                labelOpiniao.style.backgroundColor = '#ffffff';
+            }
+        }
+
+        toggleCampos('sugestao');
+
+        document.getElementById('form-presente').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nome = document.getElementById('nome').value;
+            const tipoOpcao = document.querySelector('input[name="tipo_opcao"]:checked').value;
+            const cat = document.getElementById('categoria').value;
+            const mensagem = document.getElementById('mensagem').value;
+            
+            let textoMensagem = `Olá, Wendell e Lara! 🌟\nAcabei de enviar uma sugestão de presente pelo site.\n\n`;
+            textoMensagem += `*Convidado:* ${nome}\n`;
+            textoMensagem += `*Escolha:* ${tipoOpcao}\n`;
+            
+            if (tipoOpcao === "Seguir Sugestão") {
+                textoMensagem += `*Categoria:* ${cat}\n`;
+            }
+            
+            textoMensagem += `\n*Mensagem / Palpite:* \n_"${mensagem}"_`;
+            
+            const urlWhatsapp = `https://api.whatsapp.com/send?phone=${NUMERO_WHATSAPP}&text=${encodeURIComponent(textoMensagem)}`;
+            window.open(urlWhatsapp, '_blank');
+        });
+    </script>
+</body>
+</html>
